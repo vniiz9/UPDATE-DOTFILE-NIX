@@ -1,0 +1,12 @@
+{ config, pkgs, ... }:
+
+{
+   services.desktopManager.plasma6.enable = true;
+   programs.kdeconnect.enable = true;
+   services.displayManager.sddm.wayland.enable = true;
+   environment.plasma6.excludePackages = with pkgs.kdePackages; [
+       kate
+       okular
+       spectacle
+ ];
+}
